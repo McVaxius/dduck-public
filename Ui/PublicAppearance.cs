@@ -7,6 +7,7 @@ using AethertekUI;
 using AethertekUI.Dalamud;
 using Dalamud.Plugin.Services;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.ManagedFontAtlas;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
@@ -17,9 +18,10 @@ namespace DDuck.PublicShell.Ui;
 internal sealed class PublicAppearance : IDisposable
 {
     private readonly IDalamudPluginInterface pluginInterface;
-    private readonly MaterialTextHost shapedText;
+    private readonly ITextureProvider textures;
+    private MaterialTextHost shapedText = null!;
     private UiText text;
-    private PublicFonts fonts;
+    private PublicFonts fonts = null!;
     private MaterialTheme theme;
     private MaterialUiSoundPlayer? uiSounds;
     private bool appliedSoundsMuted = true;
@@ -48,11 +50,9 @@ internal sealed class PublicAppearance : IDisposable
         var language = UiText.Languages.Any(l => l.Code == AppearancePreferences.Current.Language) ? AppearancePreferences.Current.Language : "en";
         if (language != appliedLanguage)
         {
-            fonts?.Dispose();
+            ReleaseWindowFonts();
             text?.Dispose();
             text = new(language, PushFont);
-            fonts = new(pluginInterface.UiBuilder.FontAtlas, text.GlyphRanges(), language,
-                pluginInterface.AssemblyLocation.DirectoryName!);
             appliedLanguage = language;
             checkedGeneration = -1;
             hindiAvailable = false;
@@ -88,16 +88,22 @@ internal sealed class PublicAppearance : IDisposable
     internal void Draw(WindowSystem windows)
     {
         Apply();
-        if (!windows.Windows.Any(window => window.IsOpen)) return;
+        if (!windows.Windows.Any(window => window.IsOpen))
+        {
+            ReleaseWindowFonts();
+            return;
+        }
+
+        EnsureWindowFonts();
         using var resources = text.Enter();
         using var shaping = shapedText.Push();
         if (fonts.Ready && checkedGeneration != fonts.Generation)
         {
-            hindiAvailable = Enum.GetValues<UiFontRole>().All(role => shapedText.Renderer.TryCheckGlyphs(
+            hindiAvailable = fonts.Roles.All(role => shapedText.Renderer.TryCheckGlyphs(
                 [UiText.Languages.First(l => l.Code == "hi").Name], PublicPresentation.AtlasHeight(role) * ImGuiHelpers.GlobalScale, out _));
             try
             {
-                foreach (var role in Enum.GetValues<UiFontRole>())
+                foreach (var role in fonts.Roles)
                     shapedText.Renderer.CheckGlyphs(text.RequiredText, PublicPresentation.AtlasHeight(role) * ImGuiHelpers.GlobalScale);
                 fonts.CheckGlyphs(text.RequiredText.Select(MaterialText.NativeGlyphText));
                 checkedGeneration = fonts.Generation;
@@ -249,11 +255,9 @@ internal sealed class PublicAppearance : IDisposable
     {
         prepareFontStatusDecorations = fontStatusDecorations.Prepare;
         this.pluginInterface = pluginInterface;
-        shapedText = new(textures);
+        this.textures = textures;
         appliedLanguage = UiText.Languages.Any(l => l.Code == AppearancePreferences.Current.Language) ? AppearancePreferences.Current.Language : "en";
         text = new(appliedLanguage, PushFont);
-        fonts = new(pluginInterface.UiBuilder.FontAtlas, text.GlyphRanges(), appliedLanguage,
-            pluginInterface.AssemblyLocation.DirectoryName!);
         appliedAccent = AppearancePreferences.Current.AccentRgb & 0xFFFFFF;
         colorDraft = AppearancePreferences.Current.UiColors ?? new();
         appliedSavedColors = appliedColors = colorDraft;
@@ -262,6 +266,26 @@ internal sealed class PublicAppearance : IDisposable
         var rgb = PublicPresentation.Rgb(appliedAccent);
         accentDraft = new(rgb.X, rgb.Y, rgb.Z);
     }
+    private void EnsureWindowFonts()
+    {
+        if (fonts is not null) return;
+
+        shapedText ??= new(textures);
+        var ranges = text.GlyphRanges();
+        var atlas = pluginInterface.UiBuilder.CreateFontAtlas(FontAtlasAutoRebuildMode.OnNewFrame, true, "DDuck public UI");
+        fonts = new(atlas, ranges, appliedLanguage, pluginInterface.AssemblyLocation.DirectoryName!);
+    }
+
+    private void ReleaseWindowFonts()
+    {
+        fonts?.Dispose();
+        fonts = null!;
+        shapedText?.Dispose();
+        shapedText = null!;
+        checkedGeneration = -1;
+        fontIssueLogged = false;
+    }
+
     private IDisposable PushFont(UiFontRole role) => fonts.Push(role);
 
     private bool LcarsActive => AppearancePreferences.Current.UiColors?.Mode == MaterialColorMode.Lcars;
@@ -305,7 +329,12 @@ internal sealed class PublicAppearance : IDisposable
         else if (AppearancePreferences.Current.UiLcarsSoundsMuted) UiGui.TextDisabled("Turn on UI sounds to preview.");
     }
 
-    public void Dispose() { uiSounds?.Dispose(); shapedText.Dispose(); fonts?.Dispose(); text?.Dispose(); }
+    public void Dispose()
+    {
+        uiSounds?.Dispose();
+        ReleaseWindowFonts();
+        text.Dispose();
+    }
     internal void DrawLanguage(string id = "appearance")
     {
         var language = appliedLanguage;
