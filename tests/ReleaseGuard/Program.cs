@@ -31,6 +31,10 @@ foreach (var track in new[] { "release", "stg", "dev", "api99", null })
 }
 Console.WriteLine($"PASS: {checks} source-linked local-development compatibility checks.");
 #else
+Check(Host.AllowsReleaseTrack(null, chineseRuntime: true) && Host.AllowsReleaseTrack("<unknown>", chineseRuntime: true)
+    && !Host.AllowsReleaseTrack(null, chineseRuntime: false) && !Host.AllowsReleaseTrack("<unknown>", chineseRuntime: false)
+    && !Host.AllowsReleaseTrack("stg", chineseRuntime: true) && !Host.AllowsReleaseTrack("dev", chineseRuntime: true),
+    "Only a Chinese runtime with unreported track gets the compatibility path; known testing tracks remain denied.");
 var cases = new List<(string? Track, bool Allowed)>
 {
     ("release", true), (" RELEASE ", true), ("ReLeAsE", true), ("stg", false), ("dev", false),

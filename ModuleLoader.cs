@@ -140,7 +140,8 @@ internal sealed class ModuleLoader : IDisposable
             var uiAdapter = typeof(AethertekUI.Dalamud.MaterialWindowMotion).Assembly;
             if (name.Name == uiAdapter.GetName().Name)
                 return name.FullName == uiAdapter.GetName().FullName ? uiAdapter : throw new FileLoadException("Access UI adapter identity mismatch.");
-            if (name.Name is "FFXIVClientStructs" or "Dalamud")
+            var chineseLumina = name.Name == "Lumina" && Plugin.IsChineseRuntime;
+            if (name.Name is "FFXIVClientStructs" or "Dalamud" || chineseLumina)
             {
                 // Share the running host's framework assemblies across compatible patch updates.
                 var hostAssembly = typeof(IDalamudPluginInterface).Assembly;
@@ -151,12 +152,17 @@ internal sealed class ModuleLoader : IDisposable
                 var dependency = hostContext.LoadFromAssemblyName(hostRequest);
                 var identity = dependency.GetName();
                 hostRequest.Version = identity.Version;
+                var compatibleVersion = chineseLumina
+                    // CN Dalamud's Lumina is unversioned. Permit the observed
+                    // API 15 pairing only, from the actual host context below.
+                    ? identity.Version == name.Version || name.Version == new Version(7, 0, 0, 0) && identity.Version == new Version(0, 0, 0, 0)
+                    : name.Version == null || identity.Version != null && identity.Version >= name.Version;
                 if (hostRequest.FullName != identity.FullName ||
                     AssemblyLoadContext.GetLoadContext(dependency) != hostContext ||
-                    name.Version != null && (identity.Version == null || identity.Version < name.Version) ||
+                    !compatibleVersion ||
                     !string.Equals(Path.GetDirectoryName(dependency.Location),
                         Path.GetDirectoryName(hostAssembly.Location), StringComparison.OrdinalIgnoreCase))
-                    throw new FileLoadException(name.Name + " does not match the running Dalamud host.");
+                    throw new FileLoadException($"Requested Access dependency {name.FullName} does not match the running Dalamud host assembly {identity.FullName}.");
                 return dependency;
             }
             var runtime = Path.GetDirectoryName(typeof(object).Assembly.Location)!;
