@@ -27,11 +27,6 @@ public sealed class Plugin : IDalamudPlugin
     private int disposed;
     private bool IsDisposed => Volatile.Read(ref disposed) != 0;
 
-    // The CN API 15 host exposes this game-language enum member. The global
-    // host has only Japanese, English, German and French in the same enum.
-    internal static bool IsChineseRuntime => typeof(IDalamudPluginInterface).Assembly
-        .GetType("Dalamud.Game.ClientLanguage")?.GetEnumNames().Contains("ChineseSimplified", StringComparer.Ordinal) == true;
-
     internal static bool AllowsReleaseTrack(string? track, bool chineseRuntime)
         => string.Equals(track, "release", StringComparison.OrdinalIgnoreCase)
             || chineseRuntime && (string.IsNullOrWhiteSpace(track) || string.Equals(track, "<unknown>", StringComparison.OrdinalIgnoreCase));
@@ -183,7 +178,7 @@ public sealed class Plugin : IDalamudPlugin
             {
                 var info = pluginInterface.GetDalamudVersion();
                 var track = info.BetaTrack?.Trim();
-                var allowed = AllowsReleaseTrack(track, IsChineseRuntime);
+                var allowed = AllowsReleaseTrack(track, ModuleLoader.IsChineseRuntime);
                 var detail = $"Dalamud version: {info.Version}; ClientStructs Git hash: {info.GitHashClientStructs ?? "<unknown>"}.";
                 if (!allowed && string.IsNullOrWhiteSpace(track))
                     detail = "The runtime branch was not reported; release could not be confirmed. " + detail;

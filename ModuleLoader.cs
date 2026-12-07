@@ -16,6 +16,10 @@ internal sealed class ModuleLoader : IDisposable
     public IModule? Module => Volatile.Read(ref module);
     public bool Failed { get; private set; }
 
+    // The CN API 15 host adds this language to Dalamud's enum.
+    internal static bool IsChineseRuntime => typeof(IDalamudPluginInterface).Assembly
+        .GetType("Dalamud.Game.ClientLanguage")?.GetEnumNames().Contains("ChineseSimplified", StringComparer.Ordinal) == true;
+
     public void Load(IDalamudPluginInterface pluginInterface)
     {
         Dispose();
@@ -140,7 +144,7 @@ internal sealed class ModuleLoader : IDisposable
             var uiAdapter = typeof(AethertekUI.Dalamud.MaterialWindowMotion).Assembly;
             if (name.Name == uiAdapter.GetName().Name)
                 return name.FullName == uiAdapter.GetName().FullName ? uiAdapter : throw new FileLoadException("Access UI adapter identity mismatch.");
-            var chineseLumina = name.Name == "Lumina" && Plugin.IsChineseRuntime;
+            var chineseLumina = name.Name == "Lumina" && IsChineseRuntime;
             if (name.Name is "FFXIVClientStructs" or "Dalamud" || chineseLumina)
             {
                 // Share the running host's framework assemblies across compatible patch updates.
