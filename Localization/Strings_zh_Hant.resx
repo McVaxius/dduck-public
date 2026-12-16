@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>關于</value>
+  </data>
+  <data name="About and access installation" xml:space="preserve">
+    <value>關于與訪問安裝</value>
+  </data>
+  <data name="Access" xml:space="preserve">
+    <value>訪問</value>
+  </data>
+  <data name="Access could not initialize. Check /xllog for [Access] details." xml:space="preserve">
+    <value>無法初始化訪問。請在 /xllog 中查看 [Access] 詳情。</value>
+  </data>
+  <data name="After installing an update, click Check installed access or restart DDuck. Open /dduck or /dd to use the module." xml:space="preserve">
+    <value>安裝更新后，點擊“檢查已安裝的訪問”或重啟 DDuck。使用 /dduck 或 /dd 打開模塊。</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>藍色</value>
+  </data>
+  <data name="By McVaxius  |  Version {0}" xml:space="preserve">
+    <value>作者 McVaxius  |  版本 {0}</value>
+  </data>
+  <data name="Check installed access" xml:space="preserve">
+    <value>檢查已安裝的訪問</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="COMMUNITY AND SUPPORT" xml:space="preserve">
+    <value>社區與支援</value>
+  </data>
+  <data name="Compact mode" xml:space="preserve">
+    <value>緊湊模式</value>
+  </data>
+  <data name="Custom RGB" xml:space="preserve">
+    <value>自定義 RGB</value>
+  </data>
+  <data name="D E E P  D U C K I N G" xml:space="preserve">
+    <value>D E E P  D U C K I N G</value>
+  </data>
+  <data name="Deep Ducking provides Deep Dungeon automation through a separately supplied module. This public plugin provides the introduction and loads authenticated DDuck modules." xml:space="preserve">
+    <value>Deep Ducking 通過單獨提供的模塊實現深層迷宮自動化。此公開插件提供介紹并加載已認證的 DDuck 模塊。</value>
+  </data>
+  <data name="Deep Ducking v{0}" xml:space="preserve">
+    <value>Deep Ducking v{0}</value>
+  </data>
+  <data name="Deep Dungeon automation" xml:space="preserve">
+    <value>深層迷宮自動化</value>
+  </data>
+  <data name="Deep Dungeon automation for FINAL FANTASY XIV through a separately supplied module." xml:space="preserve">
+    <value>通過單獨提供的模塊實現 FINAL FANTASY XIV 深層迷宮自動化。</value>
+  </data>
+  <data name="Entering" xml:space="preserve">
+    <value>正在進入</value>
+  </data>
+  <data name="Follower" xml:space="preserve">
+    <value>跟隨者</value>
+  </data>
+  <data name="Get help, share feedback, or support the project." xml:space="preserve">
+    <value>獲取幫助、分享反饋或支援項目。</value>
+  </data>
+  <data name="Held" xml:space="preserve">
+    <value>已暫停</value>
+  </data>
+  <data name="Idle" xml:space="preserve">
+    <value>空閑</value>
+  </data>
+  <data name="InDuty" xml:space="preserve">
+    <value>副本中</value>
+  </data>
+  <data name="Install your access download, then check installed access." xml:space="preserve">
+    <value>安裝下載的訪問包，然后檢查已安裝的訪問。</value>
+  </data>
+  <data name="INSTALL YOUR ACCESS UPDATE" xml:space="preserve">
+    <value>安裝訪問更新</value>
+  </data>
+  <data name="Join the community" xml:space="preserve">
+    <value>加入社區</value>
+  </data>
+  <data name="Keep this public plugin installed and enabled. Follow the installation instructions supplied with your DDuck access package. The package manager must support DDuck access updates." xml:space="preserve">
+    <value>請保持此公開插件已安裝并啟用。按照 DDuck 訪問包附帶的說明安裝。包管理器必須支援 DDuck 訪問更新。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="Leader" xml:space="preserve">
+    <value>隊長</value>
+  </data>
+  <data name="Leaving" xml:space="preserve">
+    <value>正在離開</value>
+  </data>
+  <data name="Loading UI fonts..." xml:space="preserve">
+    <value>正在加載介面字體…</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>未就緒</value>
+  </data>
+  <data name="off" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="on" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="Open Discord" xml:space="preserve">
+    <value>打開 Discord</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>準備中</value>
+  </data>
+  <data name="Public access host" xml:space="preserve">
+    <value>公開訪問宿主</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就緒</value>
+  </data>
+  <data name="ReadyToStart" xml:space="preserve">
+    <value>可開始</value>
+  </data>
+  <data name="Recovering" xml:space="preserve">
+    <value>恢復中</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>已拒絕</value>
+  </data>
+  <data name="Solo" xml:space="preserve">
+    <value>單人</value>
+  </data>
+  <data name="Stopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="Support on Ko-fi" xml:space="preserve">
+    <value>在 Ko-fi 上支援</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>青綠色</value>
+  </data>
+  <data name="UI fonts failed to load. See the plugin log." xml:space="preserve">
+    <value>介面字體加載失敗。請查看插件日志。</value>
+  </data>
+  <data name="Unclaimed" xml:space="preserve">
+    <value>未占用</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Visit The Dumpster Fire community on Discord for plugin discussion and to arrange access with McVaxius. Support on Ko-fi is welcome; module access is granted privately." xml:space="preserve">
+    <value>歡迎在 Discord 的 The Dumpster Fire 社區討論插件并與 McVaxius 協商訪問。歡迎通過 Ko-fi 支援；模塊訪問由作者私下授予。</value>
+  </data>
+  <data name="Window appearance" xml:space="preserve"><value>窗口外觀</value></data>
+  <data name="Compact visible on main window" xml:space="preserve"><value>在主窗口顯示緊湊模式開關</value></data>
+  <data name="Language visible on main window" xml:space="preserve"><value>在主窗口顯示語言選擇</value></data>
+  <data name="Transparency" xml:space="preserve"><value>透明度</value></data>
+  <data name="Opacity (%)" xml:space="preserve"><value>不透明度 (%)</value></data>
+  <data name="Auto-fade when unfocused" xml:space="preserve"><value>失去焦點后自動淡化</value></data>
+  <data name="Unfocused opacity (%)" xml:space="preserve"><value>未聚焦時的不透明度 (%)</value></data>
+  <data name="Unfocused delay (seconds)" xml:space="preserve"><value>失去焦點后的等待時間 (秒)</value></data>
+  <data name="Copy / ZIP Dalamud log" xml:space="preserve">
+    <value>復制 / 壓縮 Dalamud 日志</value>
+  </data>
+  <data name="Export capped log anyway" xml:space="preserve">
+    <value>仍然導出已滿日志</value>
+  </data>
+  <data name="Exporting log..." xml:space="preserve">
+    <value>正在導出日志...</value>
+  </data>
+  <data name="Log ZIP ready. Share it manually; remove old exports when you no longer need them." xml:space="preserve">
+    <value>日志 ZIP 已就緒。請手動分享，并刪除不再需要的舊導出文件。</value>
+  </data>
+  <data name="Log export failed." xml:space="preserve">
+    <value>日志導出失敗。</value>
+  </data>
+  <data name="Open Export Folder" xml:space="preserve">
+    <value>打開導出文件夾</value>
+  </data>
+  <data name="This log has reached Dalamud's 100 MiB limit. Logging may have stopped, so recent activity may be missing and this log may not help troubleshoot your current issue." xml:space="preserve">
+    <value>此日志已達到 Dalamud 的 100 MiB 上限。日志記錄可能已停止，最近的活動可能缺失，因此可能無法幫助診斷目前問題。</value>
+  </data>
+  <data name="Open XA Slave log tools" xml:space="preserve"><value>打開XA Slave日志工具</value></data>
+  <data name="Opens XA Slave&apos;s Utility &gt; XA Mods panel, which contains Dalamud Log Cleaner." xml:space="preserve"><value>打開XA Slave的Utility &gt; XA Mods面板，其中包含Dalamud Log Cleaner。</value></data>
+  <data name="XA Slave log tools could not be opened." xml:space="preserve"><value>無法打開XA Slave日志工具。</value></data>
+  <data name="Transparency visible on main window" xml:space="preserve"><value>在主窗口顯示透明度</value></data>
+  <data name="DailyDuty is installed. /dd is unavailable for Deep Ducking; use /deepducking." xml:space="preserve"><value>已安裝DailyDuty。Deep Ducking無法使用/dd；請使用/deepducking。</value></data>
+  <data name="The /dd command belongs to another plugin. Use /deepducking." xml:space="preserve"><value>/dd命令屬于另一個插件。請使用/deepducking。</value></data>
+  <data name="Auto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="Picker" xml:space="preserve"><value>選色器</value></data>
+  <data name="Default" xml:space="preserve"><value>預設</value></data>
+  <data name="Background, controls and text follow your theme." xml:space="preserve"><value>背景、控件和文本跟隨主題。</value></data>
+  <data name="Theme colour" xml:space="preserve"><value>主題顏色</value></data>
+  <data name="Choose each colour independently." xml:space="preserve"><value>分別選擇每種顏色。</value></data>
+  <data name="Background" xml:space="preserve"><value>背景</value></data>
+  <data name="Controls" xml:space="preserve"><value>控件</value></data>
+  <data name="Text" xml:space="preserve"><value>文本</value></data>
+  <data name="Aa  Preview text" xml:space="preserve"><value>Aa  文本預覽</value></data>
+  <data name="Control" xml:space="preserve"><value>控件</value></data>
+  <data name="Switch to Picker to set each colour yourself." xml:space="preserve"><value>切換到選色器以自行設定每種顏色。</value></data>
+  <data name="Switch back to Auto to use the automatic theme." xml:space="preserve"><value>切換回自動以使用自動主題。</value></data>
+  <data name="LCARS" xml:space="preserve"><value>LCARS</value></data>
+  <data name="LCARS panels, bars and controls" xml:space="preserve"><value>LCARS 面板、欄和控件</value></data>
+  <data name="LCARS UI sounds" xml:space="preserve"><value>LCARS 介面音效</value></data>
+  <data name="UI sounds" xml:space="preserve"><value>介面音效</value></data>
+  <data name="Preview sound" xml:space="preserve"><value>試聽音效</value></data>
+  <data name="Custom UI tones. The titlebar speaker toggles the same setting." xml:space="preserve"><value>自定義介面音效。標題欄揚聲器切換同一設定。</value></data>
+  <data name="Select LCARS to use UI sounds." xml:space="preserve"><value>選擇 LCARS 以使用介面音效。</value></data>
+  <data name="Turn on UI sounds to preview." xml:space="preserve"><value>開啟介面音效后即可試聽。</value></data>
+  <data name="Audio output is unavailable." xml:space="preserve"><value>音頻輸出不可用。</value></data>
+  <data name="UI sounds muted" xml:space="preserve"><value>介面音效已靜音</value></data>
+  <data name="UI sounds on" xml:space="preserve"><value>介面音效已開啟</value></data>
+  <data name="Glassmorphism" xml:space="preserve"><value>玻璃擬態</value></data>
+  <data name="Spatial" xml:space="preserve"><value>空間</value></data>
+  <data name="Cyberpunk" xml:space="preserve"><value>賽博朋克</value></data>
+  <data name="LCARS bar 1" xml:space="preserve"><value>LCARS 色條 1</value></data>
+  <data name="LCARS bar 2" xml:space="preserve"><value>LCARS 色條 2</value></data>
+  <data name="LCARS bar 3" xml:space="preserve"><value>LCARS 色條 3</value></data>
+  <data name="Appearance reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Reset colours" xml:space="preserve"><value>重置顏色</value></data>
+  <data name="Animation" xml:space="preserve"><value>動畫</value></data>
+  <data name="Animation speed (0.1–10x; default 1x)" xml:space="preserve"><value>動畫速度（0.1–10x；預設 1x）</value></data>
+  <data name="Wave colours" xml:space="preserve"><value>波紋顏色</value></data>
+  <data name="Wave colour 1" xml:space="preserve"><value>波紋顏色 1</value></data>
+  <data name="Wave colour 2" xml:space="preserve"><value>波紋顏色 2</value></data>
+  <data name="Wave colour 3" xml:space="preserve"><value>波紋顏色 3</value></data>
+  <data name="Reset wave colours" xml:space="preserve"><value>重置波紋顏色</value></data>
+  <data name="Theme &amp; language" xml:space="preserve"><value>主題和語言</value></data>
+  <data name="Main window controls" xml:space="preserve"><value>主窗口控件</value></data>
+  <data name="Window opacity" xml:space="preserve"><value>窗口不透明度</value></data>
+  <data name="When unfocused" xml:space="preserve"><value>失去焦點時</value></data>
+  <data name="Highlight contrast" xml:space="preserve"><value>高亮對比度</value></data>
+  <data name="Makes controls and selection states more distinct." xml:space="preserve"><value>讓控件與選中狀態更容易區分。</value></data>
+</root>
