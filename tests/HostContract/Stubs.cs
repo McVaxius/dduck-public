@@ -160,6 +160,7 @@ namespace DDuck.PublicShell
     internal sealed class ModuleLoader : IDisposable
     {
         private readonly State state = State.Current;
+        internal static bool IsChineseRuntime => false;
         public Module? Module { get; private set; }
         public bool Failed => false;
         public void Load(IDalamudPluginInterface pi) { state.ProvidersBeforeLoad = state.Interface.ProviderCount == 3; state.Register("load"); Module = state.NoModule ? null : new(state); }
