@@ -12,6 +12,10 @@ internal sealed class PublicFonts : IDisposable
     private static readonly UiFontRole[] WindowRoles =
     [
         UiFontRole.Body,
+        UiFontRole.Title,
+        UiFontRole.PaneHeading,
+        UiFontRole.CompactTitle,
+        UiFontRole.CompactPaneHeading,
     ];
 
     private readonly IFontAtlas atlas;
