@@ -163,6 +163,7 @@ namespace DDuck.PublicShell
         internal static bool IsChineseRuntime => false;
         public Module? Module { get; private set; }
         public bool Failed => false;
+        public Version? OutdatedVersion => null;
         public void Load(IDalamudPluginInterface pi) { state.ProvidersBeforeLoad = state.Interface.ProviderCount == 3; state.Register("load"); Module = state.NoModule ? null : new(state); }
         public void Dispose() { state.LoaderDisposals++; Module = null; state.Remove("loader"); }
     }

@@ -58,7 +58,7 @@ internal sealed class IntroductionWindow : Window
             Icon = FontAwesomeIcon.Search, Priority = -10, IconOffset = new(2, 1),
             Click = button => { if (button == ImGuiMouseButton.Left) refresh(); },
             ShowTooltip = () => MaterialText.SetTooltip(UiText.T("Check installed access")
-                + (loader.Failed ? "\n" + UiText.T("Access could not initialize. Check /xllog for [Access] details.") : "")),
+                + (loader.Failed && loader.OutdatedVersion == null ? "\n" + UiText.T("Access could not initialize. Check /xllog for [Access] details.") : "")),
         });
         appearanceTitleBar = appearance.RegisterTitleBar(this);
     }
@@ -100,6 +100,12 @@ internal sealed class IntroductionWindow : Window
         ImGui.Spacing();
         if (Plugin.CommandWarning is { } warning)
             UiGui.TextColored(MaterialTheme.Current.Colors.Error, warning);
+        if (loader.OutdatedVersion is { } installed)
+        {
+            UiGui.TextColored(MaterialTheme.Current.Colors.Error, "Private access update required");
+            UiGui.FTextWrapped($"Deep Ducking {BuildInfo.Version} requires private access {BuildInfo.Version} or newer. You have {installed} installed.");
+            UiGui.TextWrapped("Get the update from the Deep Ducking Discord channel and install it with Aethertek Plugin Manager (APM). Then click Check installed access.");
+        }
 
         if (compact)
         {
@@ -137,7 +143,7 @@ internal sealed class IntroductionWindow : Window
         if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
         if (MaterialText.CollapsingHeader(UiText.T("Window appearance") + "###WindowAppearanceSection"))
             appearance.DrawWindowAppearance();
-        if (loader.Failed)
+        if (loader.Failed && loader.OutdatedVersion == null)
         {
             var visibleRight = ImGuiP.GetCurrentWindow().InnerClipRect.Max.X;
             ImGui.PushTextWrapPos(visibleRight - ImGui.GetWindowPos().X + ImGui.GetScrollX() - 2 * scale);

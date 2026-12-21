@@ -134,6 +134,17 @@ using (var host = Create(empty))
     Check(empty.Windows.Single().IsOpen && empty.FrameText.SequenceEqual(new[] { "Normal introduction" }), "Release without access retains introduction.");
     Check(!empty.Interface.GetIpcProvider<bool>(prefix + "Refresh.v1").Callback!(), "Release refresh without module returns false.");
 }
+var outdated = new State { OutdatedAccessVersion = new Version(2, 1, 0, 5) };
+using (Create(outdated))
+{
+    var window = outdated.Windows.Single();
+    var refresh = outdated.Interface.GetIpcProvider<bool>(prefix + "Refresh.v1").Callback!;
+    Check(window.IsOpen, "Outdated access opens the introduction at startup.");
+    window.IsOpen = false;
+    Check(!refresh() && window.IsOpen, "Refreshing outdated access reopens the introduction.");
+    outdated.OutdatedAccessVersion = null;
+    Check(refresh() && !window.IsOpen && outdated.PrivateOpens == 1, "Refreshing updated access opens the private module.");
+}
 var reload = new State { Track = "stg" };
 using (Create(reload)) { }
 reload.Track = "release";

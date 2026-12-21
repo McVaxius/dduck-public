@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Runtime.Loader;
 using System.Security.Cryptography;
 using System.Threading;
@@ -15,6 +17,7 @@ internal sealed class ModuleLoader : IDisposable
     private IModule? module;
     public IModule? Module => Volatile.Read(ref module);
     public bool Failed { get; private set; }
+    public Version? OutdatedVersion { get; private set; }
 
     // The CN API 15 host adds this language to Dalamud's enum.
     internal static bool IsChineseRuntime => typeof(IDalamudPluginInterface).Assembly
@@ -24,6 +27,7 @@ internal sealed class ModuleLoader : IDisposable
     {
         Dispose();
         Failed = false;
+        OutdatedVersion = null;
         var stage = "locating access file";
         try
         {
@@ -55,9 +59,20 @@ internal sealed class ModuleLoader : IDisposable
             stage = "validating and decrypting access package";
             var privateJsonPath = Path.Combine(folder, "DDuck.json");
             XA.Access.PrivateManifest.Validate(bytes, File.Exists(privateJsonPath) ? XA.Access.PrivateManifest.ReadFile(privateJsonPath) : null, "DDuck");
-            var plaintext = ModulePackage.VerifyAndDecrypt(bytes, TrustAnchor.PublicKey, Version.Parse(BuildInfo.Version));
+            var hostVersion = Version.Parse(BuildInfo.Version);
+            var plaintext = ModulePackage.VerifyAndDecrypt(bytes, TrustAnchor.PublicKey, hostVersion);
             try
             {
+                stage = "checking private access version";
+                using (var carrier = new PEReader(new MemoryStream(bytes, false)))
+                {
+                    var installed = carrier.GetMetadataReader().GetAssemblyDefinition().Version;
+                    if (installed < hostVersion)
+                    {
+                        OutdatedVersion = installed;
+                        throw new InvalidDataException($"Private access {installed} requires an update to {hostVersion} or later.");
+                    }
+                }
                 stage = "loading access assembly";
                 context = new ModuleContext();
                 using var stream = new MemoryStream(plaintext, false);

@@ -11,6 +11,7 @@ public sealed class State
     public bool ThrowDetection, ThrowTrack, NullInfo, ThrowLog, NoModule;
     public string Failure = "";
     public int Reads, TrackReads, Loads, PackageChecks, LoaderDisposals, PresentationCreates, PresentationDisposals, IntroductionCreates;
+    public Version? OutdatedAccessVersion;
     public int PrivateDraws, PrivateOpens, SettingsOpens, WindowDraws, Errors, Warnings;
     public readonly List<string> CommandCalls = [], Messages = [], FrameText = [];
     public readonly List<Dalamud.Interface.Windowing.Window> Windows = [];
@@ -161,12 +162,15 @@ namespace DDuck.PublicShell
         internal static bool IsChineseRuntime => false;
         public Module? Module { get; set; }
         public bool Failed { get; set; }
+        public Version? OutdatedVersion { get; private set; }
         public void Load(IDalamudPluginInterface pi)
         {
             state.Loads++;
             if (pi is FakeInterface fake && fake.Registered != 3) throw new Exception("IPC must be registered before loading.");
             state.Register("load");
-            Module = state.NoModule ? null : new Module(state);
+            OutdatedVersion = state.OutdatedAccessVersion;
+            Failed = OutdatedVersion != null;
+            Module = state.NoModule || Failed ? null : new Module(state);
         }
         public void Dispose() { state.LoaderDisposals++; Module = null; }
     }

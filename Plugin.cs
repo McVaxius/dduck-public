@@ -93,6 +93,7 @@ public sealed class Plugin : IDalamudPlugin
                 return;
             }
             loader.Load(pluginInterface);
+            if (loader.OutdatedVersion != null) publicWindow.IsOpen = true;
         }
         catch
         {
@@ -119,6 +120,7 @@ public sealed class Plugin : IDalamudPlugin
         if (IsDisposed) return;
         if (!release.Allowed) { publicWindow.IsOpen = true; return; }
         loader.Load(pluginInterface);
+        if (loader.OutdatedVersion != null) publicWindow.IsOpen = true;
         if (release.Allowed && loader.Module is { } module) { publicWindow.IsOpen = false; module.OpenMainWindow(); }
     }
 

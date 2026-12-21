@@ -71,7 +71,7 @@ dotnet run --project Z:\dduck-public\tests\HostContract\HostContract.csproj -c R
 
 ## Module access
 
-The host exposes `DDuck.Access.Directory.v1`, `DDuck.Access.Validate.v1` and `DDuck.Access.Refresh.v1`. Modules install as `tasks\DDuck.Access.dll` and `tasks\DDuck.json` beneath DDuck's plugin configuration directory. The JSON must exactly match the manifest inside the authenticated carrier. Public release numbers do not restrict private module versions.
+The host exposes `DDuck.Access.Directory.v1`, `DDuck.Access.Validate.v1` and `DDuck.Access.Refresh.v1`. Modules install as `tasks\DDuck.Access.dll` and `tasks\DDuck.json` beneath DDuck's plugin configuration directory. The JSON must exactly match the manifest inside the authenticated carrier. The host requires a private access version at least as new as its own. If an older build is installed, the introduction opens with update instructions for Discord and Aethertek Plugin Manager (APM).
 
 Keep the host enabled while installing access updates. Use a package manager with DDuck access support and follow the package's installation instructions. Click **Check installed access** to load an installed update. Package-manager integration and live client behavior have not been verified here.
 
