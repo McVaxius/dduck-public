@@ -2,5 +2,5 @@ namespace DDuck.PublicShell;
 
 internal static class BuildInfo
 {
-    public const string Version = "2.2.0.2";
+    public const string Version = "2.2.0.3";
 }
