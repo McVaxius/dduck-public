@@ -42,9 +42,8 @@ internal sealed class IntroductionWindow : Window
         this.appearance = appearance;
         this.loader = loader;
         this.refresh = refresh;
-        Size = new Vector2(1050, 800);
+        Size = new Vector2(1050, 536);
         SizeCondition = ImGuiCond.FirstUseEver;
-        Flags |= ImGuiWindowFlags.HorizontalScrollbar;
         SizeConstraints = new WindowSizeConstraints { MinimumSize = new Vector2(360, 380), MaximumSize = new Vector2(float.MaxValue) };
         icon = textures.GetFromFile(Path.Combine(pluginInterface.AssemblyLocation.DirectoryName!, "icon.png"));
         TitleBarButtons.Add(new()
@@ -107,42 +106,44 @@ internal sealed class IntroductionWindow : Window
             UiGui.TextWrapped("Get the update from the Deep Ducking Discord channel and install it with Aethertek Plugin Manager (APM). Then click Check installed access.");
         }
 
+        var root = ImGui.GetID("");
         if (compact)
         {
+            UiGui.TextColored(Accent, "INSTALL YOUR ACCESS UPDATE");
             UiGui.TextWrapped("Deep Dungeon automation for FINAL FANTASY XIV through a separately supplied module.");
             DrawAccessButton();
-            DrawSupportButtons();
             if (UiGui.CollapsingHeader("About and access installation")) DrawInformation();
+            DrawSupportButtons();
+            DrawCompactFooter(root);
         }
         else
         {
-            PublicPresentation.Panel(() =>
+            var paired = ImGui.GetContentRegionAvail().X >= 760 * scale;
+            if (paired && ImGui.BeginTable("##DDuckIntroductionColumns", 2,
+                    ImGuiTableFlags.NoSavedSettings | ImGuiTableFlags.SizingStretchProp))
             {
-                Card("About", "Deep Dungeon automation", "Deep Ducking provides Deep Dungeon automation through a separately supplied module. This public plugin provides the introduction and loads authenticated DDuck modules.");
-                ImGui.Separator();
-                DrawAccessRow();
-                DrawInstallation();
-            });
-            ImGui.Spacing();
-            PublicPresentation.Panel(() => Card("Access", "Join the community", "Visit The Dumpster Fire community on Discord for plugin discussion and to arrange access with McVaxius. Support on Ko-fi is welcome; module access is granted privately."));
-            ImGui.Spacing();
-            PublicPresentation.Panel(() =>
-            {
-                using (UiText.Font(UiFontRole.PaneHeading))
+                try
                 {
-                    if (MaterialTheme.Current.IsCyberpunk) MaterialSkin.Heading(UiText.T("COMMUNITY AND SUPPORT"), 1);
-                    else UiGui.TextUnformatted("COMMUNITY AND SUPPORT");
+                    ImGui.TableSetupColumn("##Installation", ImGuiTableColumnFlags.WidthStretch, 1.35f);
+                    ImGui.TableSetupColumn("##Community", ImGuiTableColumnFlags.WidthStretch, 1);
+                    ImGui.TableNextColumn();
+                    ImGuiP.PushOverrideID(root);
+                    try { DrawInstallationPanel(); }
+                    finally { ImGui.PopID(); }
+                    ImGui.TableNextColumn();
+                    ImGuiP.PushOverrideID(root);
+                    try { DrawCommunityPanel(); }
+                    finally { ImGui.PopID(); }
                 }
-                UiGui.TextDisabled("Get help, share feedback, or support the project.");
-                DrawSupportButtons(24 * scale);
-            });
+                finally { ImGui.EndTable(); }
+            }
+            else
+            {
+                DrawInstallationPanel();
+                DrawCommunityPanel();
+            }
+            DrawAppearance();
         }
-        ImGui.Spacing();
-        supportLog.Draw(supportPluginInterface, key => UiText.T(key),
-            path => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = path, UseShellExecute = true }), ex => Plugin.Log?.Error(ex, "Dalamud log export failed."), supportCommands);
-        if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
-        if (MaterialText.CollapsingHeader(UiText.T("Window appearance") + "###WindowAppearanceSection"))
-            appearance.DrawWindowAppearance();
         if (loader.Failed && loader.OutdatedVersion == null)
         {
             var visibleRight = ImGuiP.GetCurrentWindow().InnerClipRect.Max.X;
@@ -167,41 +168,67 @@ internal sealed class IntroductionWindow : Window
         UiGui.TextWrapped("After installing an update, click Check installed access or restart DDuck. Open /dduck or /dd to use the module.");
     }
 
-    private void DrawAccessRow()
+    private void DrawInstallationPanel()
     {
-        var scale = ImGuiHelpers.GlobalScale;
-        var width = Math.Max(1, ImGui.GetContentRegionAvail().X - 24 * scale);
-        var gap = 24 * scale;
-        var buttonWidth = Math.Max(344 * scale,
-            MathF.Ceiling(MaterialText.Measure(UiText.T("Check installed access")).X + 68 * scale));
-        var beside = width >= buttonWidth + gap + 280 * scale;
-        var informationWidth = beside ? width - buttonWidth - gap : width;
-        var origin = ImGui.GetCursorPos();
-        var textOrigin = ImGui.GetCursorScreenPos();
-        var text = UiText.T("Install your access download, then check installed access.");
-        var padding = 16 * scale;
-        var iconSize = 28 * scale;
-        var textWidth = Math.Max(1, informationWidth - padding * 2 - iconSize - 12 * scale);
-        var height = Math.Max(68 * scale, MaterialText.Measure(text, false, textWidth).Y + padding * 2);
-        var list = ImGui.GetWindowDrawList();
-        var theme = MaterialTheme.Current;
-        if (theme.IsLcars || theme.IsGlassmorphism || theme.IsSpatial || theme.IsCyberpunk)
-            MaterialSkin.PanelFrame(textOrigin, textOrigin + new Vector2(informationWidth, height), 1, inset: true);
-        else list.AddRectFilled(textOrigin, textOrigin + new Vector2(informationWidth, height),
-            MaterialCanvas.Color(theme.Colors.SurfaceContainerHigh), 6 * scale);
-        MaterialIcons.Draw(MaterialIcon.Info, textOrigin + new Vector2(padding, (height - iconSize) * .5f),
-            iconSize, MaterialTheme.Current.Colors.OnSurfaceVariant);
-        MaterialText.AddText(list, ImGui.GetFont(), ImGui.GetFontSize(),
-            textOrigin + new Vector2(padding + iconSize + 12 * scale, (height - MaterialText.Measure(text, false, textWidth).Y) * .5f),
-            MaterialCanvas.Color(MaterialTheme.Current.Colors.OnSurface), text, textWidth);
-        ImGui.Dummy(new Vector2(informationWidth, height));
-        if (beside)
+        PublicPresentation.Panel(() =>
         {
-            ImGui.SetCursorPos(origin + new Vector2(informationWidth + gap, (height - 68 * scale) * .5f));
-            DrawAccessButton(width: buttonWidth);
-            ImGui.SetCursorPos(origin + new Vector2(0, height + ImGui.GetStyle().ItemSpacing.Y));
+            Card("About", "Deep Dungeon automation", "Deep Ducking provides Deep Dungeon automation through a separately supplied module. This public plugin provides the introduction and loads authenticated DDuck modules.");
+            DrawInstallation();
+            DrawAccessButton();
+        }, padding: 12);
+    }
+
+    private void DrawCommunityPanel()
+    {
+        PublicPresentation.Panel(() =>
+        {
+            Card("Access", "Join the community", "Visit The Dumpster Fire community on Discord for plugin discussion and to arrange access with McVaxius. Support on Ko-fi is welcome; module access is granted privately.");
+            DrawSupportButtons();
+            DrawSupportLog();
+        }, padding: 12);
+    }
+
+    private void DrawCompactFooter(uint root)
+    {
+        var width = ImGui.GetContentRegionAvail().X;
+        var logWidth = UiGui.ButtonWidth("Copy / ZIP Dalamud log") + 4 * ImGui.GetStyle().FramePadding.X;
+        var appearanceWidth = UiGui.ButtonWidth("Window appearance") + 4 * ImGui.GetStyle().FramePadding.X;
+        if (width < logWidth + appearanceWidth + ImGui.GetStyle().ItemSpacing.X ||
+            !ImGui.BeginTable("##DDuckIntroductionFooter", 2, ImGuiTableFlags.NoSavedSettings))
+        {
+            DrawSupportLog();
+            DrawAppearance();
+            return;
         }
-        else DrawAccessButton(24 * scale);
+
+        try
+        {
+            ImGui.TableSetupColumn("##Log", ImGuiTableColumnFlags.WidthFixed, logWidth);
+            ImGui.TableSetupColumn("##Appearance", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableNextColumn();
+            ImGuiP.PushOverrideID(root);
+            try { DrawSupportLog(); }
+            finally { ImGui.PopID(); }
+            ImGui.TableNextColumn();
+            ImGuiP.PushOverrideID(root);
+            try { DrawAppearance(); }
+            finally { ImGui.PopID(); }
+        }
+        finally { ImGui.EndTable(); }
+    }
+
+    private void DrawSupportLog()
+    {
+        supportLog.Draw(supportPluginInterface, key => UiText.T(key),
+            path => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = path, UseShellExecute = true }),
+            ex => Plugin.Log?.Error(ex, "Dalamud log export failed."), supportCommands);
+    }
+
+    private void DrawAppearance()
+    {
+        if (openAppearanceSection) { ImGui.SetNextItemOpen(true); openAppearanceSection = false; }
+        if (MaterialText.CollapsingHeader(UiText.T("Window appearance") + "###WindowAppearanceSection"))
+            appearance.DrawWindowAppearance();
     }
 
     private void DrawAccessButton(float rightInset = 0, float? width = null)
